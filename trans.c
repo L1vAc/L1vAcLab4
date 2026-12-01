@@ -22,6 +22,109 @@ int is_transpose(int M, int N, int A[N][M], int B[M][N]);
 char transpose_submit_desc[] = "Transpose submission";
 void transpose_submit(int M, int N, int A[N][M], int B[M][N])
 {
+	int x0,x1,x2,x3,x4,x5,x6,x7;
+	if((M==32)&&(N==32))
+	{
+		for(int i=0;i<N;i+=8)
+		{
+			for(int j=0;j<M;j+=8)
+			{
+				for(int k=i;k<i+8;k++)
+				{
+					x0=A[k][j];
+					x1=A[k][j+1];
+					x2=A[k][j+2];
+					x3=A[k][j+3];
+					x4=A[k][j+4];
+					x5=A[k][j+5];
+					x6=A[k][j+6];
+					x7=A[k][j+7];
+					B[j][k]=x0;
+					B[j+1][k]=x1;
+					B[j+2][k]=x2;
+					B[j+3][k]=x3;
+					B[j+4][k]=x4;
+					B[j+5][k]=x5;
+					B[j+6][k]=x6;
+					B[j+7][k]=x7;
+				}
+			}
+		}
+	}
+	else if((M==61)&&(N==67))
+	{
+		for(int i=0;i<N;i+=16)
+		{
+			for(int j=0;j<M;j+=16)
+			{
+				for(int k=i;(k<i+16)&&(k<N);k++)
+				{
+					for(int l=j;(l<j+16)&&(l<M);l++)
+					{
+						B[l][k]=A[k][l];
+					}
+				}
+			}
+		}
+	}
+	else if((M==64)&&(N==64))
+	{
+		for(int i=0;i<N;i+=8)
+		{
+			for(int j=0;j<M;j+=8)
+			{
+				for(int k=i;k<i+4;k++)
+				{
+					x0=A[k][j];					
+					x1=A[k][j+1];
+					x2=A[k][j+2];
+					x3=A[k][j+3];
+					x4=A[k][j+4];
+					x5=A[k][j+5];
+					x6=A[k][j+6];
+					x7=A[k][j+7];
+					B[j][k]=x0;
+					B[j+1][k]=x1;
+					B[j+2][k]=x2;
+					B[j+3][k]=x3;
+					B[j][k+4]=x4;
+					B[j+1][k+4]=x5;
+					B[j+2][k+4]=x6;
+					B[j+3][k+4]=x7;
+				}
+				for(int k=j;k<j+4;k++)
+				{
+					x0=A[i+4][k];
+					x1=A[i+5][k];
+					x2=A[i+6][k];
+					x3=A[i+7][k];
+					x4=B[k][i+4];
+					x5=B[k][i+5];
+					x6=B[k][i+6];
+					x7=B[k][i+7];
+					B[k][i+4]=x0;
+					B[k][i+5]=x1;
+					B[k][i+6]=x2;
+					B[k][i+7]=x3;
+					B[k+4][i]=x4;
+					B[k+4][i+1]=x5;
+					B[k+4][i+2]=x6;
+					B[k+4][i+3]=x7;
+				}
+				for(int k=i+4;k<i+8;k++)
+				{
+					x0=A[k][j+4];
+					x1=A[k][j+5];
+					x2=A[k][j+6];
+					x3=A[k][j+7];
+					B[j+4][k]=x0;
+					B[j+5][k]=x1;
+					B[j+6][k]=x2;
+					B[j+7][k]=x3;
+				}
+			}
+		}
+	}
 }
 
 /*
